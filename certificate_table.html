@@ -333,11 +333,10 @@
       PyLib<span>Work</span>
     </a>
     <nav class="nav-links">
-       <a href="https://www.pylibwork.co.in/home.html">Home</a> 
+      <a href="https://www.pylibwork.co.in/home.html">Home</a>
       <a href="https://www.pylibwork.co.in/#slots">Workshop Slots</a>
       <a href="https://www.pylibwork.co.in/#roadmap">Roadmap</a>
       <a href="https://www.pylibwork.co.in/#interviews">Interviews & CTC</a>
-      
     </nav>
     <a href="https://www.pylibwork.co.in" class="btn-yellow">Explore Courses</a>
   </header>
@@ -351,7 +350,7 @@
 
     <h1>Verify Student <span class="highlight">Completion</span></h1>
     <p class="subtitle">
-      Scan a certificate QR code or enter a Student ID below to verify internship and course completion records directly from PyLibWork's official database.
+      Scan a certificate QR code or enter a Student ID below to verify internship and course completion records from PyLibWork's uploaded CSV database.
     </p>
 
     <!-- Search Box & Celebration Banner -->
@@ -382,7 +381,7 @@
       </div>
     </div>
 
-    <!-- Single-Student Result Table (Only shows matching record from Drive CSV) -->
+    <!-- Single-Student Result Table (Only shows matching record from uploaded CSV) -->
     <div class="table-container" id="tableContainer">
       <table>
         <thead>
@@ -402,71 +401,91 @@
   </main>
 
   <script>
-    // Google Drive File ID extracted from your link:
-    const DRIVE_FILE_ID = "1XR0eE3MdibhoCr0cqgRAnVM9ehpmkA1i";
-    const DIRECT_DRIVE_CSV_URL = `https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}`;
-
-    // Optional: If you publish the file via Google Sheets (File > Share > Publish to web > CSV),
-    // paste that URL here for fastest direct loading without any CORS proxy:
-    const PUBLISHED_SHEET_CSV_URL = "";
+    // Path to the uploaded CSV file in the same directory on GitHub Pages:
+    const CSV_FILE_PATH = "pylibwork_internship_records.csv";
 
     let cachedStudents = null;
 
-    // Robust CSV parser that handles quoted fields and different line endings
-    function parseCSV(csvText) {
-      const lines = csvText.replace(/\r/g, "").trim().split("\n");
-      if (lines.length < 2) return [];
+    // Parse a single CSV line while respecting quoted commas ("...")
+    function splitCSVLine(line) {
+      const fields = [];
+      let current = "";
+      let inQuotes = false;
 
-      const headers = lines[0].split(",").map(h => h.trim());
-      return lines.slice(1).map(line => {
-        const values = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(",");
-        const cleanValues = line.split(",").map(v => v.replace(/^"|"$/g, "").trim());
-        const record = {};
-        headers.forEach((header, index) => {
-          record[header] = cleanValues[index] || "";
-        });
-        return record;
-      });
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        const nextChar = line[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          fields.push(current.trim());
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+      fields.push(current.trim());
+      return fields;
     }
 
-    // Fetch live CSV directly from Google Drive (zero hardcoded student data)
-    async function fetchDriveCSV() {
+    // Parse CSV text into an array of row objects
+    function parseCSV(csvText) {
+      const lines = csvText
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+
+      if (lines.length < 2) return [];
+
+      const headers = splitCSVLine(lines[0]);
+      const rows = [];
+
+      for (let i = 1; i < lines.length; i++) {
+        const values = splitCSVLine(lines[i]);
+        const record = {};
+        headers.forEach((header, index) => {
+          record[header] = values[index] !== undefined ? values[index] : "";
+        });
+        rows.push(record);
+      }
+
+      return rows;
+    }
+
+    // Fetch and cache the uploaded CSV file from GitHub
+    async function loadUploadedCSV() {
       if (cachedStudents) return cachedStudents;
 
       const statusEl = document.getElementById("status-message");
       statusEl.style.color = "var(--text-secondary)";
-      statusEl.textContent = "Fetching live records from PyLibWork database...";
+      statusEl.textContent = "Loading student records from CSV...";
 
-      const urlsToTry = PUBLISHED_SHEET_CSV_URL
-        ? [PUBLISHED_SHEET_CSV_URL]
-        : [
-            DIRECT_DRIVE_CSV_URL,
-            `https://api.allorigins.win/raw?url=${encodeURIComponent(DIRECT_DRIVE_CSV_URL)}`
-          ];
-
-      for (const url of urlsToTry) {
-        try {
-          const response = await fetch(url);
-          if (!response.ok) continue;
-          const text = await response.text();
-
-          // Ensure Google Drive returned actual CSV text and not an HTML sign-in page
-          if (text.includes("<!DOCTYPE html>") || text.includes("<html")) {
-            continue;
-          }
-
-          const parsed = parseCSV(text);
-          if (parsed.length > 0) {
-            cachedStudents = parsed;
-            statusEl.textContent = "";
-            return cachedStudents;
-          }
-        } catch (err) {
-          console.warn("Fetch attempt failed, trying fallback endpoint...", err);
-        }
+      const response = await fetch(`${CSV_FILE_PATH}?v=${Date.now()}`, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Could not load "${CSV_FILE_PATH}" (HTTP ${response.status}). Make sure the CSV file is uploaded in the same folder as certificate_table.html.`);
       }
 
-      throw new Error("Unable to read CSV from Google Drive. Make sure the Drive file sharing is set to 'Anyone with the link > Viewer'.");
+      const csvText = await response.text();
+      if (/^\s*<!DOCTYPE html>|^\s*<html/i.test(csvText)) {
+        throw new Error(`Received HTML instead of CSV from "${CSV_FILE_PATH}". Check the file name and path in your GitHub repository.`);
+      }
+
+      const records = parseCSV(csvText);
+      if (records.length === 0) {
+        throw new Error("The CSV file is empty or missing data rows.");
+      }
+
+      cachedStudents = records;
+      statusEl.textContent = "";
+      return cachedStudents;
     }
 
     // GPay-style paper confetti blast using PyLibWork Yellow + Google Green/Blue/Red
@@ -497,9 +516,11 @@
       }
 
       inputEl.value = query;
+      bannerEl.style.display = "none";
+      tableContainer.style.display = "none";
 
       try {
-        const records = await fetchDriveCSV();
+        const records = await loadUploadedCSV();
         const student = records.find(
           row => row.ID && row.ID.toLowerCase() === query.toLowerCase()
         );
@@ -507,34 +528,28 @@
         if (student) {
           statusEl.textContent = "";
 
-          // Populate table with ONLY the matched student's row
           tbody.innerHTML = `
             <tr>
-              <td>${student.sl}</td>
+              <td>${student.sl || ""}</td>
               <td class="id-cell">${student.ID}</td>
-              <td><strong>${student.Name}</strong></td>
-              <td>${student.course_type}</td>
-              <td>${student.from_date}</td>
-              <td>${student.end_date}</td>
+              <td><strong>${student.Name || ""}</strong></td>
+              <td>${student.course_type || ""}</td>
+              <td>${student.from_date || ""}</td>
+              <td>${student.end_date || ""}</td>
               <td><span class="badge-verified">&#10003; Completed</span></td>
             </tr>
           `;
           tableContainer.style.display = "block";
 
-          // Show GPay-style checkmark & blast confetti
           document.getElementById("success-title").textContent = `${student.Name} (${student.ID})`;
           document.getElementById("success-sub").textContent = `Successfully Completed: ${student.course_type}`;
           bannerEl.style.display = "flex";
           triggerConfettiBlast();
         } else {
-          bannerEl.style.display = "none";
-          tableContainer.style.display = "none";
           statusEl.style.color = "var(--error-red)";
           statusEl.textContent = `No completion record found for ID "${query}". Please check the ID and try again.`;
         }
       } catch (error) {
-        bannerEl.style.display = "none";
-        tableContainer.style.display = "none";
         statusEl.style.color = "var(--error-red)";
         statusEl.textContent = error.message;
       }
@@ -545,7 +560,6 @@
       document.getElementById("status-message").textContent = "";
       document.getElementById("success-banner").style.display = "none";
       document.getElementById("tableContainer").style.display = "none";
-      // Clean URL query parameter without reloading page
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
@@ -553,7 +567,6 @@
     window.addEventListener("DOMContentLoaded", () => {
       const urlParams = new URLSearchParams(window.location.search);
       const qrStudentId = urlParams.get("id");
-
       if (qrStudentId) {
         verifyStudent(qrStudentId);
       }

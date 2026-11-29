@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
   <div class="container nav-inner">
     <a href="#" class="brand-text" aria-label="PyLibWork home"><span class="brand-mark"><img src="logo.jpeg" class="brand-mark" alt="Pylibwork logo" /></span><span>PyLib<span class="accent">Work</span></span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#workshop-slots">Workshop Slots</a><a href="#roadmap">Roadmap</a><a href="#interviews-ctc">Interviews &amp; CTC</a>
+      <a href="home.html">Home</a><a href="#workshop-slots">Workshop Slots</a><a href="#roadmap">Roadmap</a><a href="#interviews-ctc">Interviews &amp; CTC</a>
     </nav>
     <button class="btn btn-primary" type="button" onclick="bookWorkshopSlot()">Book Your Seat — ₹99</button>
   </div>
@@ -196,10 +196,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
   <div class="booking-grid" style="margin-top:38px">
    <div>
     <h3 style="font-size:24px">Choose your live session</h3>
-    <p class="section-intro" style="margin-top:8px">Both sessions are scheduled for 10:00 AM – 11:00 AM IST.</p>
-    <button class="slot selected" type="button" data-slot="Sunday (29-11-2026) • 10:00 AM – 11:00 AM IST" onclick="selectSlot(this)"><strong>Sunday · 29 November 2026</strong><span>10:00 AM – 11:00 AM IST</span></button>
-    <button class="slot" type="button" data-slot="Monday (30-11-2026) • 07:30 PM – :08:30 AM IST" onclick="selectSlot(this)"><strong>Monday · 30 November 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
-    <p id="selectedSlotText" style="margin-top:14px;color:#bbb;font-size:14px">Selected: Sunday (29-11-2026) • 10:00 AM – 11:00 AM IST</p>
+    <p class="section-intro" style="margin-top:8px">Both sessions are scheduled for 07:30 AM – 08:30 PM IST.</p>
+    <button class="slot selected" type="button" data-slot="Tuesday (01-12-2026) • 07:00 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Tuesday · 01 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <button class="slot" type="button" data-slot="Monday (30-11-2026) • 07:30 PM – :08:30 PM IST" onclick="selectSlot(this)"><strong>Monday · 30 Nov 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <p id="selectedSlotText" style="margin-top:14px;color:#bbb;font-size:14px">Selected: Tuesday (01-12-2026) • 07:30 AM – 08:30 PM IST</p>
    </div>
    <aside class="price-card">
     <div class="section-label">Live Kannada Workshop</div><div class="price">₹99</div><p class="price-note">One-hour session · One booking per seat</p>
@@ -412,11 +412,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
 </section>
 </main>
 <footer>
- <div class="container footer-inner"><a class="brand-text" href="#"><span class="brand-mark">P</span><span>PyLib<span class="accent">Work</span></span></a><p>© 2026 PyLibWork. All rights reserved.</p><a href="https://wa.me/918722401944">WhatsApp us at +91 8722401944</a></div>
+ <div class="container footer-inner"><a class="brand-text" href="#"><span class="brand-mark"><img src="logo.jpeg" class="brand-mark" alt="Pylibwork logo" /></span><span>PyLib<span class="accent">Work</span></span></a><p>© 2026 PyLibWork. All rights reserved.</p><a href="https://wa.me/918722401944">WhatsApp us at +91 8722401944</a></div>
 </footer>
-<div class="mobile-cta"><div><div class="small-price">₹99 · Live Workshop</div><div style="font-size:12px;color:#aaa">Sun / Sat · 10–11 AM IST</div></div><button class="btn btn-primary" type="button" onclick="bookWorkshopSlot()">Book Seat</button></div>
+<div class="mobile-cta"><div><div class="small-price">₹99 · Live Workshop</div><div style="font-size:12px;color:#aaa">TuesDay · 7:30PM – 8:30 PM IST</div></div><button class="btn btn-primary" type="button" onclick="bookWorkshopSlot()">Book Seat</button></div>
 <script>
-let selectedSlot = "Sunday (29-11-2026) • 10:00 AM – 11:00 AM IST";
+let selectedSlot = "TuesDay (01-12-2026) • 10:00 AM – 11:00 AM IST";
 function selectSlot(btn){
  document.querySelectorAll(".slot").forEach(b=>b.classList.remove("selected"));
  btn.classList.add("selected");selectedSlot=btn.getAttribute("data-slot");

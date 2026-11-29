@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyLibWork — Certificate & Internship Verification</title>
+  <!-- Confetti Library for GPay-style paper blast -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0d0e11;
+      --bg-card: #16181d;
+      --bg-card-hover: #1e2128;
+      --border-subtle: #272a33;
+      --accent-yellow: #ffd000;
+      --accent-yellow-hover: #e6bb00;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a6b5;
+      --success-green: #00c853;
+      --error-red: #ff5252;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Bar (Matches PyLibWork Template) */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(13, 14, 17, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand-icon {
+      background-color: var(--accent-yellow);
+      color: #000;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand span {
+      color: var(--accent-yellow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-yellow {
+      background-color: var(--accent-yellow);
+      color: #000000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-yellow:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
+    /* Hero Section */
+    .main-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 208, 0, 0.08);
+      border: 1px solid rgba(255, 208, 0, 0.25);
+      color: var(--accent-yellow);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-yellow);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    h1 .highlight {
+      color: var(--accent-yellow);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    /* Search & Verification Card */
+    .verification-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: monospace;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-yellow);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card-hover);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-secondary);
+    }
+
+    /* GPay-Style Celebration Banner */
+    #success-banner {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(0, 200, 83, 0.12) 0%, rgba(22, 24, 29, 0) 100%);
+      border: 1px solid rgba(0, 200, 83, 0.35);
+      border-radius: 12px;
+      padding: 28px 20px;
+      margin-top: 24px;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .checkmark-circle {
+      width: 68px;
+      height: 68px;
+      background-color: var(--success-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(0, 200, 83, 0.45);
+    }
+
+    .checkmark {
+      color: #fff;
+      font-size: 36px;
+      font-weight: 900;
+    }
+
+    .success-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: var(--success-green);
+      font-weight: 600;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Status / Loading Message */
+    #status-message {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Data Table Section */
+    .table-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow-x: auto;
+      display: none; /* Hidden until a valid search or QR scan runs */
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 650px;
+    }
+
+    th {
+      background-color: #1c1f26;
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .id-cell {
+      font-family: monospace;
+      color: var(--accent-yellow);
+      font-weight: 700;
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(0, 200, 83, 0.15);
+      color: var(--success-green);
+      border: 1px solid rgba(0, 200, 83, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header matching PyLibWork Template -->
+  <header>
+    <a href="https://www.pylibwork.co.in" class="brand">
+      <div class="brand-icon">P</div>
+      PyLib<span>Work</span>
+    </a>
+    <nav class="nav-links">
+       <a href="https://www.pylibwork.co.in/home.html">Home</a> 
+      <a href="https://www.pylibwork.co.in/#slots">Workshop Slots</a>
+      <a href="https://www.pylibwork.co.in/#roadmap">Roadmap</a>
+      <a href="https://www.pylibwork.co.in/#interviews">Interviews & CTC</a>
+      
+    </nav>
+    <a href="https://www.pylibwork.co.in" class="btn-yellow">Explore Courses</a>
+  </header>
+
+  <!-- Main Verification Content -->
+  <main class="main-wrapper">
+    <div class="pill-badge">
+      <span class="pill-dot"></span>
+      PYLIBWORK &bull; OFFICIAL CREDENTIAL VERIFICATION
+    </div>
+
+    <h1>Verify Student <span class="highlight">Completion</span></h1>
+    <p class="subtitle">
+      Scan a certificate QR code or enter a Student ID below to verify internship and course completion records directly from PyLibWork's official database.
+    </p>
+
+    <!-- Search Box & Celebration Banner -->
+    <div class="verification-card">
+      <div class="search-row">
+        <input
+          type="text"
+          id="studentIdInput"
+          class="search-input"
+          placeholder="Enter Certificate ID (e.g., PYLIB-20260915SB)"
+          onkeydown="if(event.key === 'Enter') verifyStudent()"
+        />
+        <button class="btn-yellow" style="padding: 14px 28px; font-size: 15px;" onclick="verifyStudent()">
+          Verify Credential
+        </button>
+        <button class="btn-secondary" onclick="resetSearch()">Clear</button>
+      </div>
+
+      <div id="status-message"></div>
+
+      <!-- GPay-style Animated Checkmark Banner -->
+      <div id="success-banner">
+        <div class="checkmark-circle">
+          <span class="checkmark">&#10003;</span>
+        </div>
+        <div class="success-title" id="success-title">Verified Credential</div>
+        <div class="success-sub" id="success-sub">Successfully Completed</div>
+      </div>
+    </div>
+
+    <!-- Single-Student Result Table (Only shows matching record from Drive CSV) -->
+    <div class="table-container" id="tableContainer">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Course / Internship Type</th>
+            <th>From Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    // Google Drive File ID extracted from your link:
+    const DRIVE_FILE_ID = "1XR0eE3MdibhoCr0cqgRAnVM9ehpmkA1i";
+    const DIRECT_DRIVE_CSV_URL = `https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}`;
+
+    // Optional: If you publish the file via Google Sheets (File > Share > Publish to web > CSV),
+    // paste that URL here for fastest direct loading without any CORS proxy:
+    const PUBLISHED_SHEET_CSV_URL = "";
+
+    let cachedStudents = null;
+
+    // Robust CSV parser that handles quoted fields and different line endings
+    function parseCSV(csvText) {
+      const lines = csvText.replace(/\r/g, "").trim().split("\n");
+      if (lines.length < 2) return [];
+
+      const headers = lines[0].split(",").map(h => h.trim());
+      return lines.slice(1).map(line => {
+        const values = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(",");
+        const cleanValues = line.split(",").map(v => v.replace(/^"|"$/g, "").trim());
+        const record = {};
+        headers.forEach((header, index) => {
+          record[header] = cleanValues[index] || "";
+        });
+        return record;
+      });
+    }
+
+    // Fetch live CSV directly from Google Drive (zero hardcoded student data)
+    async function fetchDriveCSV() {
+      if (cachedStudents) return cachedStudents;
+
+      const statusEl = document.getElementById("status-message");
+      statusEl.style.color = "var(--text-secondary)";
+      statusEl.textContent = "Fetching live records from PyLibWork database...";
+
+      const urlsToTry = PUBLISHED_SHEET_CSV_URL
+        ? [PUBLISHED_SHEET_CSV_URL]
+        : [
+            DIRECT_DRIVE_CSV_URL,
+            `https://api.allorigins.win/raw?url=${encodeURIComponent(DIRECT_DRIVE_CSV_URL)}`
+          ];
+
+      for (const url of urlsToTry) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) continue;
+          const text = await response.text();
+
+          // Ensure Google Drive returned actual CSV text and not an HTML sign-in page
+          if (text.includes("<!DOCTYPE html>") || text.includes("<html")) {
+            continue;
+          }
+
+          const parsed = parseCSV(text);
+          if (parsed.length > 0) {
+            cachedStudents = parsed;
+            statusEl.textContent = "";
+            return cachedStudents;
+          }
+        } catch (err) {
+          console.warn("Fetch attempt failed, trying fallback endpoint...", err);
+        }
+      }
+
+      throw new Error("Unable to read CSV from Google Drive. Make sure the Drive file sharing is set to 'Anyone with the link > Viewer'.");
+    }
+
+    // GPay-style paper confetti blast using PyLibWork Yellow + Google Green/Blue/Red
+    function triggerConfettiBlast() {
+      confetti({
+        particleCount: 110,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ["#ffd000", "#00c853", "#ffffff", "#1a73e8"]
+      });
+    }
+
+    // Search for a specific Student ID and render ONLY that student's row
+    async function verifyStudent(passedId = null) {
+      const inputEl = document.getElementById("studentIdInput");
+      const query = (passedId !== null ? passedId : inputEl.value).trim();
+      const statusEl = document.getElementById("status-message");
+      const bannerEl = document.getElementById("success-banner");
+      const tableContainer = document.getElementById("tableContainer");
+      const tbody = document.getElementById("tableBody");
+
+      if (!query) {
+        statusEl.style.color = "var(--accent-yellow)";
+        statusEl.textContent = "Please enter a Student ID or scan a valid certificate QR code.";
+        bannerEl.style.display = "none";
+        tableContainer.style.display = "none";
+        return;
+      }
+
+      inputEl.value = query;
+
+      try {
+        const records = await fetchDriveCSV();
+        const student = records.find(
+          row => row.ID && row.ID.toLowerCase() === query.toLowerCase()
+        );
+
+        if (student) {
+          statusEl.textContent = "";
+
+          // Populate table with ONLY the matched student's row
+          tbody.innerHTML = `
+            <tr>
+              <td>${student.sl}</td>
+              <td class="id-cell">${student.ID}</td>
+              <td><strong>${student.Name}</strong></td>
+              <td>${student.course_type}</td>
+              <td>${student.from_date}</td>
+              <td>${student.end_date}</td>
+              <td><span class="badge-verified">&#10003; Completed</span></td>
+            </tr>
+          `;
+          tableContainer.style.display = "block";
+
+          // Show GPay-style checkmark & blast confetti
+          document.getElementById("success-title").textContent = `${student.Name} (${student.ID})`;
+          document.getElementById("success-sub").textContent = `Successfully Completed: ${student.course_type}`;
+          bannerEl.style.display = "flex";
+          triggerConfettiBlast();
+        } else {
+          bannerEl.style.display = "none";
+          tableContainer.style.display = "none";
+          statusEl.style.color = "var(--error-red)";
+          statusEl.textContent = `No completion record found for ID "${query}". Please check the ID and try again.`;
+        }
+      } catch (error) {
+        bannerEl.style.display = "none";
+        tableContainer.style.display = "none";
+        statusEl.style.color = "var(--error-red)";
+        statusEl.textContent = error.message;
+      }
+    }
+
+    function resetSearch() {
+      document.getElementById("studentIdInput").value = "";
+      document.getElementById("status-message").textContent = "";
+      document.getElementById("success-banner").style.display = "none";
+      document.getElementById("tableContainer").style.display = "none";
+      // Clean URL query parameter without reloading page
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    // Automatically detect QR code URL parameter (?id=PYLIB-20260915SB) on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const qrStudentId = urlParams.get("id");
+
+      if (qrStudentId) {
+        verifyStudent(qrStudentId);
+      }
+    });
+  </script>
+</body>
+</html>

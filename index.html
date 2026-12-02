@@ -202,10 +202,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
   <div class="booking-grid" style="margin-top:34px">
    <div>
     <h3 style="font-size:24px">Choose your live session</h3>
-    <p class="section-intro" style="margin-top:8px">Both sessions are scheduled for 07:30 PM – 08:30 PM IST.</p>
-    <button class="slot selected" type="button" data-slot="Tuesday (01-12-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Tuesday · 01 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
-    <button class="slot" type="button" data-slot="Monday (30-11-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Monday · 30 Nov 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
-    <p id="selectedSlotText" style="margin-top:14px;color:#bbb;font-size:14px">Selected: Tuesday (01-12-2026) • 07:30 PM – 08:30 PM IST</p>
+    <!-- <p class="section-intro" style="margin-top:8px">Both sessions are scheduled for 07:30 PM – 08:30 PM IST.</p> -->
+    <button class="slot selected" type="button" data-slot="Saturday (05-12-2026) • 10:00 AM – 11:00 AM IST" onclick="selectSlot(this)"><strong>Saturday · 05 Dec 2026</strong><span>10:00 AM – 11:00 AM IST</span></button>
+    <button class="slot" type="button" data-slot="Friday (04-11-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Friday · 04 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <p id="selectedSlotText" style="margin-top:14px;color:#bbb;font-size:14px">Selected: Friday (04-12-2026) • 07:30 PM – 08:30 PM IST</p>
    </div>
    <aside class="price-card">
     <div class="section-label">Live Kannada Workshop</div>
@@ -449,7 +449,7 @@ const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzTOXz
 // 4. Optional: Paste a WhatsApp group invite link or thank-you page URL to redirect after payment succeeds
 const POST_PAYMENT_REDIRECT_URL = "https://www.pylibwork.co.in/welcome.html";
 
-let selectedSlot = "Tuesday (01-12-2026) • 07:30 PM – 08:30 PM IST";
+let selectedSlot = "Friday (04-12-2026) • 07:30 PM – 08:30 PM IST";
 
 function selectSlot(btn) {
   document.querySelectorAll(".slot").forEach(b => b.classList.remove("selected"));

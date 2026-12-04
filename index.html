@@ -35,9 +35,6 @@
     })(window, document, "clarity", "script", "zmljv4tz3s");
 </script>
 
-<!-- Razorpay Standard Checkout -->
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
 <style>
 :root{--bg:#0a0a0a;--panel:#171717;--panel2:#111111;--yellow:#ffe500;--line:#303030;--muted:#a0a0a0;--white:#f8fafc}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,6 +53,7 @@ button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-weight:800;border:1px solid transparent;transition:.2s}
 .btn-primary{background:var(--yellow);color:#050505}
 .btn-primary:hover{filter:brightness(.94);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}
 .btn-outline{border-color:var(--line);background:var(--panel);color:white}
 .btn-outline:hover{border-color:var(--yellow)}
 .hero{padding:64px 0 56px}
@@ -122,6 +120,7 @@ section{padding:72px 0}
 .form-field input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:#101010;color:var(--white);font:500 14px "Plus Jakarta Sans",sans-serif;outline:none}
 .form-field input:focus{border-color:var(--yellow)}
 .form-error{color:#f87171;font-size:13px;min-height:18px;font-weight:600}
+.form-success{color:#4ade80;font-size:13.5px;margin-top:8px;font-weight:600;line-height:1.5}
 .faq-list{max-width:820px;margin-top:30px}
 .faq-item{border:1px solid var(--line);background:var(--panel);border-radius:14px;margin:10px 0;overflow:hidden}
 .faq-question{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;color:white;background:transparent;border:0;padding:18px;font-weight:800}
@@ -143,17 +142,17 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
     <nav class="nav-links" aria-label="Main navigation">
       <a href="home.html">Home</a><a href="#workshop-slots">Workshop Slots</a><a href="#roadmap">Roadmap</a><a href="#interviews-ctc">Interviews &amp; CTC</a>
     </nav>
-    <button class="btn btn-primary" type="button" onclick="focusBookingForm()">Book Your Seat — ₹99</button>
+    <button class="btn btn-primary" type="button" onclick="focusBookingForm()">Book Your Seat — Free</button>
   </div>
 </header>
 <main>
 <section class="hero">
  <div class="container hero-grid">
   <div>
-   <div class="eyebrow"><span class="eyebrow-dot"></span>PyLibWork · AI &amp; Data Science · Live Kannada Workshop</div>
+   <div class="eyebrow"><span class="eyebrow-dot"></span>PyLibWork · AI &amp; Data Science · Free Live Kannada Workshop</div>
    <h1>Learn Python &amp; Data Science <span class="highlight">in ಕನ್ನಡ</span></h1>
-   <p class="lead">A practical, beginner-friendly live workshop that introduces Python data analysis and the Machine Learning workflow—explained in Kannada, step by step.</p>
-   <div class="hero-actions"><button class="btn btn-primary" type="button" onclick="focusBookingForm()">Book Your Seat — ₹99</button><a class="btn btn-outline" href="#roadmap">View Data Science Roadmap</a></div>
+   <p class="lead">A practical, beginner-friendly 100% free live workshop that introduces Python data analysis and the Machine Learning workflow—explained in Kannada, step by step.</p>
+   <div class="hero-actions"><button class="btn btn-primary" type="button" onclick="focusBookingForm()">Book Your Seat — Free</button><a class="btn btn-outline" href="#roadmap">View Data Science Roadmap</a></div>
    <div class="hero-stats" aria-label="Workshop highlights">
      <span class="hero-stat-item">
        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffe500" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -167,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
      <span class="hero-stat-divider">|</span>
      <span class="hero-stat-item">
        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffe500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-       1 hour live
+       1 hour live · Free
      </span>
    </div>
   </div>
@@ -190,36 +189,40 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
    <img src="pylibwork_certificate.png" alt="PyLibWork Workshop Certificate" style="display:block;width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:auto;">
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-start;">
-   <div style="color:#ffe500;font-size:12px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;">Join Our Workshop</div>
+   <div style="color:#ffe500;font-size:12px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;">Join Our Free Workshop</div>
    <h2 style="font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.07;letter-spacing:-.035em;margin:12px 0 18px;color:#f8fafc;">Get a Certificate<br><span style="color:#ffe500;">From PyLibWork</span></h2>
    <div style="margin:8px 0 22px;padding:0;display:flex;flex-direction:column;gap:10px;width:100%;">
     <p style="margin:0;color:#e5e7eb;font-size:16px;font-weight:600;line-height:1.5;">✓ Trusted Certificate</p>
     <p style="margin:0;color:#e5e7eb;font-size:16px;font-weight:600;line-height:1.5;">✓ Improve Your Skill</p>
     <p style="margin:0;color:#e5e7eb;font-size:16px;font-weight:600;line-height:1.5;">✓ Digital Credentials with QR</p>
    </div>
-   <button type="button" onclick="focusBookingForm()" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-weight:800;border:1px solid transparent;background:#ffe500;color:#050505;cursor:pointer;max-width:100%;">Join the Workshop &amp; Get Certificate</button>
+   <button type="button" onclick="focusBookingForm()" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-weight:800;border:1px solid transparent;background:#ffe500;color:#050505;cursor:pointer;max-width:100%;">Join Free Workshop &amp; Get Certificate</button>
   </div>
  </div>
 </section>
 
-<!-- Booking Form & Slots Section (Right After Certificate Image) -->
+<!-- Booking Form & Slots Section -->
 <section id="workshop-slots" class="section-dark">
  <div class="container">
-  <div class="section-label">01 · Reserve Your Seat</div>
-  <h2 class="section-title">Choose your session &amp; complete booking</h2>
-  <p class="section-intro">Select a live session, enter your details below, and jump directly to UPI, Card, or Netbanking checkout.</p>
+  <div class="section-label">01 · Reserve Your Free Seat</div>
+  <h2 class="section-title">Choose your session &amp; register free</h2>
+  <p class="section-intro">Select a live session and enter your details below to reserve your free seat instantly.</p>
   <div class="booking-grid" style="margin-top:34px">
    <div>
     <h3 style="font-size:24px">Choose your live session</h3>
-    <!-- <p class="section-intro" style="margin-top:8px">Both sessions are scheduled for 07:30 PM – 08:30 PM IST.</p> -->
-    <button class="slot selected" type="button" data-slot="Saturday (05-12-2026) • 10:00 AM – 11:00 AM IST" onclick="selectSlot(this)"><strong>Saturday · 05 Dec 2026</strong><span>10:00 AM – 11:00 AM IST</span></button>
-    <button class="slot" type="button" data-slot="Friday (04-11-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Friday · 04 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
-    <p id="selectedSlotText" style="margin-top:14px;color:#bbb;font-size:14px">Selected: Friday (04-12-2026) • 07:30 PM – 08:30 PM IST</p>
+    <p style="margin-top:6px;color:#aaa;font-size:14px">Saturday morning special batch + daily evening sessions (07:30 PM – 08:30 PM IST) through Dec 10.</p>
+    <button class="slot selected" type="button" data-slot="Saturday (05-12-2026) • 10:00 AM – 11:00 AM IST" onclick="selectSlot(this)"><strong>Saturday · 05 Dec 2026 (Morning Special)</strong><span>10:00 AM – 11:00 AM IST</span></button>
+    <button class="slot" type="button" data-slot="Sunday (06-12-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Sunday · 06 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <button class="slot" type="button" data-slot="Monday (07-12-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Monday · 07 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <button class="slot" type="button" data-slot="Tuesday (08-12-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Tuesday · 08 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <button class="slot" type="button" data-slot="Wednesday (09-12-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Wednesday · 09 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <button class="slot" type="button" data-slot="Thursday (10-12-2026) • 07:30 PM – 08:30 PM IST" onclick="selectSlot(this)"><strong>Thursday · 10 Dec 2026</strong><span>07:30 PM – 08:30 PM IST</span></button>
+    <p id="selectedSlotText" style="margin-top:14px;color:#bbb;font-size:14px">Selected: Saturday (05-12-2026) • 10:00 AM – 11:00 AM IST</p>
    </div>
    <aside class="price-card">
-    <div class="section-label">Live Kannada Workshop</div>
-    <div class="price">₹99</div>
-    <p class="price-note">One-hour session · Direct UPI / Card / Netbanking</p>
+    <div class="section-label">Free Live Kannada Workshop</div>
+    <div class="price">₹0 Free</div>
+    <p class="price-note">One-hour live session · 100% Free registration</p>
 
     <form id="workshop-booking-form" class="booking-form" novalidate>
       <div class="form-field">
@@ -235,10 +238,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
         <input id="learnerPhone" name="phone" type="tel" inputmode="numeric" maxlength="14" placeholder="9876543210" required autocomplete="tel-national">
       </div>
       <div id="bookingError" class="form-error" role="alert"></div>
-      <button id="payNowBtn" class="btn btn-primary" type="submit" style="width:100%">Book Your Seat — ₹99</button>
+      <button id="registerBtn" class="btn btn-primary" type="submit" style="width:100%">Book Your Seat — ₹0 Free</button>
+      <div id="bookingSuccess" class="form-success" role="status" aria-live="polite"></div>
     </form>
 
-    <p style="font-size:12px;color:#aaa;margin-top:8px">Your details are prefilled into Razorpay so you go straight to payment options.</p>
+    <p style="font-size:12px;color:#aaa;margin-top:8px">No payment required. Your seat details are saved immediately upon registration.</p>
    </aside>
   </div>
 
@@ -416,7 +420,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
    <div class="section-label">04 · Meet Your Mentor</div><h2 class="section-title">Abhishek<br><span class="highlight">Founder of PyLibWork</span></h2>
    <p>This workshop is hosted by Abhishek, founder of PyLibWork. The session is designed to explain Python and Data Science concepts in Kannada with clear demonstrations and time for questions.</p>
    <p>Bring your questions about the learning roadmap, project practice or interview preparation.</p>
-   <button class="btn btn-primary" type="button" style="margin-top:20px" onclick="focusBookingForm()">Join the Workshop</button>
+   <button class="btn btn-primary" type="button" style="margin-top:20px" onclick="focusBookingForm()">Join the Free Workshop</button>
   </div>
  </div>
 </section>
@@ -425,9 +429,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
   <div class="section-label">05 · FAQs</div><h2 class="section-title">Frequently asked questions</h2>
   <div class="faq-list">
    <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">Why is this workshop conducted in Kannada? (ಈ ಕಾರ್ಯಾಗಾರ ಕನ್ನಡದಲ್ಲಿ ಏಕೆ?) <span>＋</span></button><div class="faq-answer">Many learners understand technical logic much faster when complex concepts like Python data structures, Pandas workflows, and Machine Learning algorithms are explained in their native language. Teaching in Kannada removes the language barrier while still teaching industry-standard English coding syntax and interview terminology.</div></div>
+   <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">Is this workshop really free? <span>＋</span></button><div class="faq-answer">Yes, this live workshop is ₹0 Free to attend. Simply choose your slot and register your details in the booking form.</div></div>
    <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">Do I need coding experience? <span>＋</span></button><div class="faq-answer">No prior Data Science experience is required. The session is intended as an introduction and explains concepts step by step in Kannada.</div></div>
-   <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">What is the workshop duration and time? <span>＋</span></button><div class="faq-answer">The workshop is one hour, scheduled for 07:30 PM to 08:30 PM IST on the session date selected at booking.</div></div>
-   <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">How do I receive the joining information? <span>＋</span></button><div class="faq-answer">Please follow the confirmation and contact instructions displayed after checkout. If you need assistance, contact PyLibWork through WhatsApp.</div></div>
+   <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">What is the workshop duration and time? <span>＋</span></button><div class="faq-answer">The workshop is one hour. Evening sessions run daily from 07:30 PM to 08:30 PM IST (Dec 05 – Dec 10, 2026), alongside a Saturday 05 Dec morning session from 10:00 AM to 11:00 AM IST.</div></div>
+   <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">How do I receive the joining information? <span>＋</span></button><div class="faq-answer">Please follow the confirmation and contact instructions displayed after registration. If you need assistance, contact PyLibWork through WhatsApp.</div></div>
    <div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">Will the session guarantee a job or salary? <span>＋</span></button><div class="faq-answer">No. This is a learning workshop. Outcomes depend on your background, practice, projects, interviews and market conditions.</div></div>
   </div>
  </div>
@@ -435,30 +440,24 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:#aaa;font-size:14px
 <section class="cta-section">
  <div class="container">
   <div class="section-label">06 · Ready to learn?</div><h2 class="section-title">Start your Python &amp; Data Science journey</h2>
-  <p class="section-intro">Choose a session and join the live Kannada workshop for ₹99.</p>
-  <button class="btn btn-primary" type="button" style="margin-top:26px" onclick="focusBookingForm()">Book Your Seat — ₹99</button>
+  <p class="section-intro">Choose a session and join the live Kannada workshop for ₹0 Free.</p>
+  <button class="btn btn-primary" type="button" style="margin-top:26px" onclick="focusBookingForm()">Book Your Seat — ₹0 Free</button>
  </div>
 </section>
 </main>
 <footer>
  <div class="container footer-inner"><a class="brand-text" href="#"><span class="brand-mark"><img src="logo.jpeg" class="brand-mark" alt="Pylibwork logo" /></span><span>PyLib<span class="accent">Work</span></span></a><p>© 2026 PyLibWork. All rights reserved.</p><a href="https://wa.me/918722401944">WhatsApp us at +91 8722401944</a></div>
 </footer>
-<div class="mobile-cta"><div><div class="small-price">₹99 · Live Workshop</div><div style="font-size:12px;color:#aaa">Tuesday · 7:30 PM – 8:30 PM IST</div></div><button class="btn btn-primary" type="button" onclick="focusBookingForm()">Book Seat</button></div>
+<div class="mobile-cta"><div><div class="small-price">₹0 Free · Live Workshop</div><div style="font-size:12px;color:#aaa">Sat 10 AM · Daily 7:30 PM IST</div></div><button class="btn btn-primary" type="button" onclick="focusBookingForm()">Book Free Seat</button></div>
 
 <script>
-// 1. Replace with your Razorpay Key ID (rzp_live_... or rzp_test_...) from Razorpay Dashboard -> Account & Settings -> API Keys
-const RAZORPAY_KEY_ID = "rzp_live_U6pR30T2XYPEkF";
-
-// 2. Workshop fee in paise (9900 = ₹99.00)
-const WORKSHOP_AMOUNT_PAISE = 9900;
-
-// 3. Optional: Paste your Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec) to log leads & payments into Google Sheets
+// 1. Google Apps Script Web App URL to log leads & registrations into Google Sheets
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzTOXzxbWPyeTbrqqcE7Lfpxk43KD2FhZntxOmqY5sV52QWOcOtfvDn_o1xhLQor4Gcgg/exec";
 
-// 4. Optional: Paste a WhatsApp group invite link or thank-you page URL to redirect after payment succeeds
-const POST_PAYMENT_REDIRECT_URL = "https://www.pylibwork.co.in/welcome.html";
+// 2. Redirect URL after registration succeeds (set to "" to stay on page and show confirmation message)
+const POST_REGISTRATION_REDIRECT_URL = "https://www.pylibwork.co.in/welcome.html";
 
-let selectedSlot = "Friday (04-12-2026) • 07:30 PM – 08:30 PM IST";
+let selectedSlot = "Saturday (05-12-2026) • 10:00 AM – 11:00 AM IST";
 
 function selectSlot(btn) {
   document.querySelectorAll(".slot").forEach(b => b.classList.remove("selected"));
@@ -493,19 +492,17 @@ function logBookingToSheet(payload) {
       body: JSON.stringify(payload)
     }).catch(() => {});
   } catch (err) {
-    // Do not block checkout if background logging fails
+    // Do not block registration if background logging fails
   }
 }
 
 document.getElementById("workshop-booking-form").addEventListener("submit", function (e) {
   e.preventDefault();
   const errorEl = document.getElementById("bookingError");
+  const successEl = document.getElementById("bookingSuccess");
+  const submitBtn = document.getElementById("registerBtn");
   errorEl.textContent = "";
-
-  if (typeof Razorpay === "undefined") {
-    errorEl.textContent = "Razorpay checkout failed to load. Please refresh and try again.";
-    return;
-  }
+  successEl.textContent = "";
 
   const name = document.getElementById("learnerName").value.trim();
   const email = document.getElementById("learnerEmail").value.trim();
@@ -529,83 +526,33 @@ document.getElementById("workshop-booking-form").addEventListener("submit", func
   }
 
   if (typeof fbq === "function") {
-    fbq("track", "InitiateCheckout", {
-      value: 99.00,
+    fbq("track", "Lead", {
+      value: 0,
       currency: "INR",
-      content_name: "Python & Data Science Live Workshop (Kannada) - " + selectedSlot
+      content_name: "Python & Data Science Free Workshop (Kannada) - " + selectedSlot
     });
   }
 
-  // Save lead to Google Sheet in background before opening checkout
   logBookingToSheet({
     name: name,
     email: email,
     phone: contact,
     slot: selectedSlot,
-    status: "initiated",
-    payment_id: ""
+    status: "registered",
+    payment_id: "FREE"
   });
 
-  const options = {
-    key: RAZORPAY_KEY_ID,
-    amount: WORKSHOP_AMOUNT_PAISE,
-    currency: "INR",
-    name: "PyLibWork",
-    description: "Live Kannada Workshop — " + selectedSlot,
-    prefill: {
-      name: name,
-      email: email,
-      contact: contact
-    },
-    notes: {
-      workshop_slot: selectedSlot,
-      learner_name: name,
-      learner_email: email,
-      learner_phone: contact
-    },
-    theme: {
-      color: "#ffe500",
-      backdrop_color: "rgba(10, 10, 10, 0.85)"
-    },
-    handler: function (response) {
-      if (typeof fbq === "function") {
-        fbq("track", "Purchase", {
-          value: 99.00,
-          currency: "INR",
-          content_name: "Python & Data Science Live Workshop (Kannada)"
-        });
-      }
-
-      // Log completed payment row to Google Sheet
-      logBookingToSheet({
-        name: name,
-        email: email,
-        phone: contact,
-        slot: selectedSlot,
-        status: "paid",
-        payment_id: response.razorpay_payment_id || ""
-      });
-
-      if (POST_PAYMENT_REDIRECT_URL) {
-        window.location.href = POST_PAYMENT_REDIRECT_URL;
-      } else {
-        alert("Payment successful! Payment ID: " + response.razorpay_payment_id + "\nSlot: " + selectedSlot);
-      }
-    },
-    modal: {
-      ondismiss: function () {
-        errorEl.textContent = "Payment window closed. Your form details are still saved.";
-      }
-    }
-  };
-
-  const rzp = new Razorpay(options);
-  rzp.on("payment.failed", function (resp) {
-    errorEl.textContent = resp.error && resp.error.description
-      ? "Payment failed: " + resp.error.description
-      : "Payment could not be completed. Please try again.";
-  });
-  rzp.open();
+  if (POST_REGISTRATION_REDIRECT_URL) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Seat Confirmed — Redirecting...";
+    successEl.textContent = "Your free seat for " + selectedSlot + " is confirmed! Redirecting...";
+    setTimeout(() => {
+      window.location.href = POST_REGISTRATION_REDIRECT_URL;
+    }, 350);
+  } else {
+    successEl.textContent = "Your free seat for " + selectedSlot + " is confirmed! We will share joining details on WhatsApp/email.";
+    e.target.reset();
+  }
 });
 
 function toggleFaq(btn) {
@@ -617,3 +564,4 @@ function toggleFaq(btn) {
 </script>
 </body>
 </html>
+```[cite: 1]
